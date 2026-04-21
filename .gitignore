@@ -1,0 +1,21 @@
+# Data — never commit raw CSVs
+data/
+
+# Model artifacts — too large for git
+outputs/models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Kaggle credentials
+kaggle.json
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

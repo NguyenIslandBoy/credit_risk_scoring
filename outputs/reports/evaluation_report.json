@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "model": "Logistic Regression",
+      "auc_roc": 0.6656,
+      "gini": 0.3313,
+      "ks_statistic": 0.2455,
+      "avg_precision": 0.144
+    },
+    {
+      "model": "LightGBM",
+      "auc_roc": 0.7399,
+      "gini": 0.4799,
+      "ks_statistic": 0.3617,
+      "avg_precision": 0.2147
+    }
+  ],
+  "psi": {
+    "logistic_regression": {
+      "psi": 0.0004,
+      "interpretation": "Stable \u2014 no action needed"
+    },
+    "lgbm": {
+      "psi": 0.0012,
+      "interpretation": "Stable \u2014 no action needed"
+    }
+  }
+}
