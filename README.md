@@ -1,5 +1,7 @@
 # Credit Risk Scoring — Probability of Default Model
 
+![CI](https://github.com/NguyenIslandBoy/credit_risk_scoring/actions/workflows/ci.yml/badge.svg)
+
 A production-quality credit scoring pipeline built on the [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk) dataset. Implements the two-model approach standard in retail credit risk: an interpretable **logistic regression scorecard** as the regulatory baseline and a **LightGBM challenger** model for performance benchmarking.
 
 ---
@@ -43,23 +45,25 @@ This pipeline builds both and quantifies the trade-off.
 ```
 credit_scoring/
 ├── src/
-│   ├── data_loader.py      # Kaggle API download, CSV loading
-│   ├── eda.py              # Missing value profiling, target distribution,
-│   │                       # feature correlations, categorical default rates
-│   ├── preprocessing.py    # Missing value handling, anomaly fixes,
-│   │                       # encoding, imputation, stratified split
-│   ├── features.py         # WoE/IV feature selection, WoE encoding
-│   │                       # with train-learned bin edges (no leakage)
-│   ├── train.py            # Logistic regression + LightGBM training
-│   ├── evaluate.py         # AUC, Gini, KS, PSI, ROC/KS/PR plots
-│   └── explain.py          # SHAP TreeExplainer, beeswarm, waterfall,
-│                           # dependence plots
+│   ├── data_loader.py         # Kaggle API download, CSV loading
+│   ├── eda.py                 # Missing value profiling, target distribution,
+│   │                          # feature correlations, categorical default rates
+│   ├── preprocessing.py       # Missing value handling, anomaly fixes,
+│   │                          # encoding, imputation, stratified split
+│   ├── features.py            # WoE/IV feature selection, WoE encoding
+│   │                          # with train-learned bin edges (no leakage)
+│   ├── train.py               # Logistic regression + LightGBM training
+│   ├── evaluate.py            # AUC, Gini, KS, PSI, ROC/KS/PR plots
+│   └── explain.py             # SHAP TreeExplainer, beeswarm, waterfall,
+│                              # dependence plots
 ├── outputs/
-│   ├── plots/              # All visualisations
-│   ├── reports/            # IV ranking, imputation log, evaluation JSON
-│   └── models/             # Serialised models + selected feature list
-├── config.py               # All thresholds and hyperparameters
-├── main.py                 # End-to-end pipeline entry point
+│   ├── plots/                 # All visualisations
+│   ├── reports/               # IV ranking, imputation log, evaluation JSON
+│   └── models/                # Serialised models + selected feature list
+├── tests/
+│   └── test_credit_risk.py    # 82 unit tests (pytest)
+├── config.py                  # All thresholds and hyperparameters
+├── main.py                    # End-to-end pipeline entry point
 └── requirements.txt
 ```
 
@@ -142,16 +146,17 @@ WoE encoding is applied to logistic regression only. LightGBM receives raw featu
 
 ## Setup
 
-```bash
-git clone https://github.com/yourusername/credit_scoring
+```powershell
+git clone https://github.com/NguyenIslandBoy/credit_risk_scoring
 cd credit_scoring
-python -m venv .venv && .venv\Scripts\activate  # Windows
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 Place your `kaggle.json` at `C:\Users\<username>\.kaggle\kaggle.json` and accept the competition rules at [kaggle.com/competitions/home-credit-default-risk](https://www.kaggle.com/competitions/home-credit-default-risk/data).
 
-```bash
+```powershell
 python main.py              # full pipeline (~50k rows, ~30s)
 python main.py --nrows 10000   # quick test run
 python main.py --skip-download # if data already downloaded
